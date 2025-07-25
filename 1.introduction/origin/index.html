@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Shop Basket</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Online Shop Basket</h1>
+        <p>Your persisted shopping basket.</p>
+      </header>
+
+      <div class="basket">
+        <ul id="basket-items"></ul>
+      </div>
+
+      <div class="actions">
+        <input
+          type="text"
+          id="item-input"
+          placeholder="Add an item to the basket"
+        />
+        <button id="add-item-btn">Add Item</button>
+      </div>
+
+      <footer>
+        <p>Origin: <span id="origin"></span></p>
+        <p>Port: <span id="port"></span></p>
+      </footer>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

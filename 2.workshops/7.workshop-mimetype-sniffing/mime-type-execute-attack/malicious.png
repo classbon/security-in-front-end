@@ -1,0 +1,4 @@
+// This is actually JavaScript code but saved with .png extension
+//alert('MIME sniffing attack successful! Your browser executed PNG as JS!');
+console.log('MIME sniffing attack successful! Your browser executed PNG as JS!');
+//window.location = "https://example.com/malicious-site";

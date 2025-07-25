@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Login Game</title>
+  </head>
+  <body>
+    <h2>=== Welcome to MyApp v1.0 ===</h2>
+    <p id="output"></p>
+    <script>
+      const correctUser = "admin";
+      const correctPass = "superSecret123";
+
+      async function fakeTerminalLogin() {
+        const username = prompt("Username:");
+        const password = prompt("Password:");
+
+        let output = document.getElementById("output");
+
+        if (username === correctUser && password === correctPass) {
+          output.textContent = `\nLogin successful! Welcome, ${username}.`;
+        } else {
+          output.textContent = `\nInvalid credentials. Try again.`;
+        }
+      }
+
+      fakeTerminalLogin();
+    </script>
+  </body>
+</html>

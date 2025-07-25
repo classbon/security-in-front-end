@@ -1,0 +1,15 @@
+<!-- public/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>My Site</title>
+  </head>
+  <body>
+    <h1>Welcome to My Safe Site</h1>
+    <a href="/malicious" target="_blank">Click Here (vulnerable)</a>
+    <button onclick="window.open('/malicious', '_blank')">
+      Click to Launch Attack
+    </button>
+  </body>
+</html>

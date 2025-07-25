@@ -1,0 +1,29 @@
+<!-- public/malicious.html -->
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Malicious</title>
+</head>
+
+<body>
+  <h1>This is a malicious tab</h1>
+
+
+  <script>
+    console.log("opener is:", window.opener);
+    if (window.opener) {
+      window.opener.location = "https://classbin.com/dashboard/courses";
+    }
+  </script>
+  <script>
+    if (!window.opener) {
+      document.body.innerHTML +=
+        "<p style='color:red;'>Your browser blocked window.opener (secured)</p>";
+    } else {
+      window.opener.location = "https://classbin.com/dashboard/courses";
+    }
+  </script>
+</body>
+
+</html>

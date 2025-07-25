@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cookie Test</title>
+  </head>
+  <body>
+    <h1>Cookie Test</h1>
+
+    <button id="sendRequest">Send Request</button>
+    <button id="setCookies">Set Cookies</button>
+
+    <script>
+      const setCookieBtn = document.getElementById("setCookies");
+
+      setCookieBtn.onclick = () => {
+        document.cookie =
+          "writer-level=5; domain=blog.m.ir; path=/;  samesite=lax";
+        document.cookie =
+          "interest-category=2; domain=blog.m.ir; path=/;  samesite=lax";
+        document.cookie =
+          "secret=hello;domain:m.ir  path=/admin;  samesite=lax";
+        document.cookie = "lang=en;  path=/;  samesite=lax";
+        document.cookie =
+          "knowledge-level=6; domain=admin.m.ir; path=/;  samesite=lax";
+        console.log(document.cookie);
+      };
+      // Send a request to the backend
+      document.getElementById("sendRequest").onclick = function () {
+        fetch("http://admin.m.ir:8500", {
+          method: "GET",
+          credentials: "include",
+        })
+          .then((response) => response.text())
+          .then((data) => {
+            console.log(data);
+          });
+      };
+    </script>
+  </body>
+</html>

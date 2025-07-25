@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self' ;
+    script-src 'self'   ;
+    style-src 'self' 'unsafe-inline';
+    img-src *;
+    connect-src 'self' http://localhost:5000;
+    object-src 'none';
+  ">
+  <meta charset="UTF-8" />
+  <title>XSS Demo</title>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.5/dist/purify.min.js"></script>
+</head>
+
+<body>
+  <h1>💬 XSS Demo</h1>
+
+  <input id="commentInput" placeholder="یه نظر بنویس..." />
+  <button id="submitBtn">ارسال</button>
+
+  <div id="commentsContainer"></div>
+
+  <script>
+    console.log("DOMPurify", DOMPurify);
+
+    const commentInput = document.getElementById("commentInput");
+    const submitBtn = document.getElementById("submitBtn");
+    const commentsContainer = document.getElementById("commentsContainer");
+
+    // گرفتن کامنت‌ها از سرور
+    fetch("http://localhost:5000/comments")
+      .then((res) => res.json())
+      .then((comments) => {
+        comments.forEach(addCommentToDOM);
+      });
+
+    // ارسال کامنت به سرور
+    submitBtn.addEventListener("click", () => {
+      const comment = commentInput.value;
+
+      // console.log("[Comment]", comment);
+      // const safeComment = DOMPurify.sanitize(comment);
+      // console.log("[SafeComment]", safeComment);
+
+      fetch("http://localhost:5000/comments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ comment }),
+      }).then(() => {
+        addCommentToDOM(comment); // مستقیم توی DOM قرار می‌گیره ❌ XSS Alert!
+        commentInput.value = "";
+      });
+    });
+
+    function addCommentToDOM(comment) {
+      const div = document.createElement("div");
+      div.innerHTML = comment; // ❗️ آسیب‌پذیری XSS اینجاست
+      commentsContainer.appendChild(div);
+    }
+  </script>
+</body>
+
+</html>

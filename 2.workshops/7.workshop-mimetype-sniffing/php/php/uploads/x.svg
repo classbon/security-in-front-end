@@ -1,0 +1,14 @@
+<?xml version="1.0" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg">
+  <script>
+    alert('Hello from inside SVG!');
+    // Example of trying to access parent document (only works in <object> + same-origin)
+    try {
+      parent.document.querySelectorAll('img').forEach(img => {
+        img.src = 'https://evil.com/broken.png';
+      });
+    } catch(e) {
+      console.warn('Access denied to parent document:', e);
+    }
+  </script>
+</svg>

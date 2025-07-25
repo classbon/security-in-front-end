@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>ReDoS Email Validator</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 2rem;
+            max-width: 500px;
+            margin: auto;
+        }
+
+        input,
+        button {
+            padding: 0.5rem;
+            margin-top: 1rem;
+            width: 100%;
+        }
+
+        .result {
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>🛡️ ReDoS Email Validation Demo</h2>
+    <p>Enter an email (try a long string like aaaaaaaaaaaaaaaaaaa!)</p>
+    <input type="text" id="email" placeholder="Enter email" />
+    <button onclick="check()">Check Email</button>
+    <div class="result" id="output"></div>
+
+    <script>
+        async function check() {
+            const email = document.getElementById("email").value;
+            document.getElementById("output").textContent = "Checking...";
+
+            const res = await fetch("http://localhost:3001/check-email", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email }),
+            });
+
+            const data = await res.json();
+
+            document.getElementById("output").textContent = `✅ Valid: ${data.isValid} | ⏱️ Time: ${data.timeTaken} ms`;
+        }
+    </script>
+</body>
+
+</html>

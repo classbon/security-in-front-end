@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+  <title>MIME Sniffing Test</title>
+</head>
+
+<body>
+  <h1>MIME Sniffing Test Page</h1>
+
+
+
+
+
+  <!-- This will attempt to load the PNG as a script -->
+  <script src="malicious.png"></script>
+  <!-- <script src="https://cdn.jsdelivr.net/gh/Moksh45/host-xss.rocks/index.js"></script> -->
+
+
+  <!-- Simulate an uploaded profile picture -->
+  <img src="profile.png" alt="Profile Picture" width="200">
+
+  <p>If the server doesn't send X-Content-Type-Options: nosniff header,
+    the browser might execute the PNG file as JavaScript.</p>
+</body>
+
+</html>
